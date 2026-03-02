@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <div class="header">
+      <h1>Highlight Words</h1>
+    </div>
+    <div class="toggle-row">
+      <span class="toggle-label">하이라이트</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="status" id="siteStatus"></div>
+    <button class="btn-options" id="btnOptions">설정 열기</button>
+  </div>
+  <script type="module" src="popup.ts"></script>
+</body>
+</html>

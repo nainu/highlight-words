@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Highlight Words - 설정</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Highlight Words 설정</h1>
+    </header>
+
+    <section class="section">
+      <h2>단어 목록</h2>
+      <div class="word-form">
+        <input type="text" id="wordInput" placeholder="단어 또는 정규식 입력" />
+        <select id="matchTypeSelect">
+          <option value="exact">Exact Match</option>
+          <option value="regex">정규식</option>
+        </select>
+        <button class="btn btn-primary" id="addWordBtn">추가</button>
+      </div>
+      <div id="wordList" class="word-list"></div>
+    </section>
+
+    <section class="section">
+      <h2>사이트 규칙</h2>
+      <div class="site-form">
+        <input type="text" id="sitePatternInput" placeholder="도메인 패턴 (예: *.github.com)" />
+        <select id="siteModeSelect">
+          <option value="include">포함 (Include)</option>
+          <option value="exclude">제외 (Exclude)</option>
+        </select>
+        <button class="btn btn-primary" id="addSiteBtn">추가</button>
+      </div>
+      <div class="site-rules-info">
+        규칙이 없으면 모든 사이트에서 동작합니다. 포함 규칙만 있으면 해당 사이트에서만 동작합니다.
+      </div>
+      <div id="siteRuleList" class="site-rule-list"></div>
+    </section>
+
+    <section class="section">
+      <h2>가져오기 / 내보내기</h2>
+      <div class="import-export">
+        <button class="btn" id="exportBtn">내보내기 (JSON)</button>
+        <button class="btn" id="importBtn">가져오기 (JSON)</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+      </div>
+    </section>
+
+    <div class="toast" id="toast"></div>
+  </div>
+  <script type="module" src="options.ts"></script>
+</body>
+</html>
