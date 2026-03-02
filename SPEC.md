@@ -28,7 +28,7 @@
 |---|---|---|
 | Manifest | V3 | V2 지원 종료 |
 | 언어 | TypeScript | |
-| 빌드 도구 | Vite + crxjs/vite-plugin | Chrome Extension 빌드 지원 |
+| 빌드 도구 | Vite + esbuild | HTML은 Vite, content script/service worker는 esbuild로 번들링 |
 | 설정 UI | Vanilla TS + HTML/CSS | 프레임워크 없이 경량 구성 |
 | 저장소 | `chrome.storage.sync` | 기기 간 동기화 (100KB 제한, 단어 목록 용도로 충분) |
 | Content Script 주입 | 정적 주입 (manifest 선언) | 모든 페이지 대상 |
@@ -38,23 +38,25 @@
 
 ```
 src/
-├── content/          # Content Script (하이라이트 로직)
-│   ├── highlighter.ts
-│   └── observer.ts   # MutationObserver
-├── popup/            # 툴바 팝업 (On/Off 토글, 간단 상태)
+├── shared/               # 공용 모듈
+│   ├── types.ts          # WordEntry, SiteRule, HighlightSettings 타입
+│   ├── storage.ts        # chrome.storage.sync 래퍼
+│   ├── colors.ts         # 16색 팔레트, dark/light 배경 감지, 하이라이트 스타일
+│   └── site-matcher.ts   # 도메인 와일드카드 패턴 매칭
+├── content/              # Content Script (하이라이트 로직)
+│   ├── index.ts          # 진입점 (설정 로드, 메시지 수신)
+│   ├── highlighter.ts    # 텍스트 노드 탐색 + 하이라이트 삽입/제거
+│   └── observer.ts       # MutationObserver (동적 콘텐츠 대응)
+├── background/           # Service Worker
+│   └── service-worker.ts # 설치 시 초기화, 메시지 라우팅
+├── popup/                # 툴바 팝업
 │   ├── popup.html
-│   ├── popup.ts
+│   ├── popup.ts          # On/Off 토글, 사이트 활성 상태 표시
 │   └── popup.css
-├── options/          # 옵션 페이지 (단어 관리, 사이트 설정, Import/Export)
-│   ├── options.html
-│   ├── options.ts
-│   └── options.css
-├── background/       # Service Worker
-│   └── service-worker.ts
-└── shared/           # 공용 타입, 스토리지 유틸, 색상 팔레트
-    ├── types.ts
-    ├── storage.ts
-    └── colors.ts
+└── options/              # 옵션 페이지
+    ├── options.html
+    ├── options.ts         # 단어 CRUD, 드래그 정렬, 사이트 규칙, Import/Export
+    └── options.css
 ```
 
 ### UI 역할 분담
